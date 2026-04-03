@@ -39,7 +39,7 @@ public protocol XcodeFilesDeleteDelegate: AnyObject {
 final public class XcodeFiles {
     // MARK: Types
     public enum Location: Int, CaseIterable {
-        case deviceSupport, archives, derivedData, documentationCache, logs, oldDocumentation
+        case deviceSupport, archives, derivedData, documentationCache, userDataCache, logs, oldDocumentation
     }
     
     public enum State {
@@ -98,6 +98,7 @@ final public class XcodeFiles {
             .archives: XcodeFileEntry(label: "Archives", tooltipText: "Archived apps. Delete only if you're sure you don't need them.", tooltip: true, selected: false),
             .derivedData: XcodeFileEntry(label: "Derived Data", tooltipText: "Cached project data and symbol index.", tooltip: true, selected: false),
             .documentationCache: XcodeFileEntry(label: "Documentation Cache", tooltipText: "Documentation cache for each version of Xcode.", tooltip: true, selected: false),
+            .userDataCache: XcodeFileEntry(label: "UserData Cache", tooltipText: "Regenerable caches stored in Xcode/UserData. This excludes editor preferences and other persistent settings.", tooltip: true, selected: false),
             .logs: XcodeFileEntry(label: "Old Logs", tooltipText: "Old device logs and crash databases. Usually, only the most recent ones are needed as they are duplicates of earlier logs.", tooltip: true, selected: false),
             .oldDocumentation: OldDocumentationFileEntry(selected: false)
         ]
@@ -453,6 +454,9 @@ final public class XcodeFiles {
             case .documentationCache:
                 entry.addChildren(items: self.scanDocumentationCacheLocations())
                 
+            case .userDataCache:
+                entry.addChildren(items: self.scanUserDataCacheLocations())
+                
             case .logs:
                 entry.addChildren(items: self.scanLogsLocations())
                 
@@ -462,7 +466,7 @@ final public class XcodeFiles {
         }
         
         // check for those files sizes
-        entry.recalculateSizeIfNeeded()
+        entry.recalculateSizeUsingCachedChildrenIfNeeded()
         
         // check for selections
         entry.recalculateSelection()
@@ -683,6 +687,53 @@ final public class XcodeFiles {
         }
         
         return entries
+    }
+    
+    private func scanUserDataCacheLocations() -> [XcodeFileEntry] {
+        typealias CacheLocation = (label: String, relativePath: String, tooltip: String)
+        let safeCacheLocations: [CacheLocation] = [
+            (
+                label: "SwiftUI Previews",
+                relativePath: "Xcode/UserData/Previews",
+                tooltip: "Preview simulator data recreated by Xcode when previews run again."
+            ),
+            (
+                label: "IB Support Simulator Devices",
+                relativePath: "Xcode/UserData/IB Support/Simulator Devices",
+                tooltip: "Interface Builder preview simulator data recreated by Xcode when needed."
+            ),
+            (
+                label: "Capabilities Cache",
+                relativePath: "Xcode/UserData/Capabilities",
+                tooltip: "Downloaded capabilities metadata cache recreated by Xcode when needed."
+            )
+        ]
+        
+        var entries = [XcodeFileEntry]()
+        for cacheLocation in safeCacheLocations {
+            let path = self.userDeveloperFolderUrl.appendingPathComponent(cacheLocation.relativePath)
+            guard FileManager.default.fileExists(atPath: path.path) else {
+                continue
+            }
+            
+            let entry = XcodeFileEntry(label: cacheLocation.label,
+                                       extraInfo: path.path,
+                                       tooltipText: cacheLocation.tooltip,
+                                       icon: .system(name: NSImage.folderName),
+                                       tooltip: true,
+                                       selected: false)
+            entry.addPath(path: path)
+            _ = entry.recalculateSize()
+            entries.append(entry)
+        }
+        
+        return entries.sorted { lhs, rhs in
+            if lhs.size == rhs.size {
+                return lhs.label.localizedStandardCompare(rhs.label) == .orderedAscending
+            } else {
+                return lhs.size > rhs.size
+            }
+        }
     }
     
     private func scanLogsLocations() -> [XcodeFileEntry] {

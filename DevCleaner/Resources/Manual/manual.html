@@ -42,6 +42,11 @@
         amount of space may be wasted due to that.</p>
         <p>Removing all cache is not harmful but remember that your most current Xcode will regenerate it anyway if it'll have a chance. It also could slow down access to documentation after cleaning them.</p>
         
+        <h4>UserData Cache</h4>
+        <p>Xcode also stores regenerable cache data in <code>~/Library/Developer/Xcode/UserData</code>, including SwiftUI previews, Interface Builder
+        preview simulator devices and downloaded capabilities metadata.</p>
+        <p>DevCleaner only targets explicit cache folders in this location and does not remove editor preferences or other persistent user settings.</p>
+        
         <h4>Old Simulator & Device Logs</h4>
         <p>Each version of Xcode appears to have a new version of database that holds logs from devices & simulators. Those databases are migrated with content of the previous ones. If you use Xcode for a long time, it would accumulate to significant amount of unused data.</p>
         
@@ -134,8 +139,8 @@ OPTIONS:
 
     info
         Show all items available to clean.
-    clean <all,device-support,archives,derived-data,docs-cache,old-logs,old-documentation>
-        Perform cleaning of given items. Available options: all,device-support,archives,derived-data,docs-cache,previews,old-logs,old-documentation. If you want to clean all, pass "all" or nothing
+    clean <all,device-support,archives,derived-data,docs-cache,user-data-cache,old-logs,old-documentation>
+        Perform cleaning of given items. Available options: all,device-support,archives,derived-data,docs-cache,user-data-cache,old-logs,old-documentation. If you want to clean all, pass "all" or nothing
     --help
         Prints this message
         </pre>

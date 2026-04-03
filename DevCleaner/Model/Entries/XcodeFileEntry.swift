@@ -197,6 +197,32 @@ open class XcodeFileEntry: NSObject {
         return self.size
     }
     
+    /// Reuses already computed child sizes and only recalculates child entries whose size is unknown.
+    @discardableResult
+    public func recalculateSizeUsingCachedChildrenIfNeeded() -> Size? {
+        var result: Int64 = 0
+        
+        // calculate sizes of children, preferring already computed values
+        for item in self.items {
+            if let size = item.recalculateSizeIfNeeded(), let sizeInBytes = size.numberOfBytes {
+                result += sizeInBytes
+            }
+        }
+        
+        // calculate own size
+        let fileManager = FileManager.default
+        for pathUrl in self.paths {
+            if let dirSize = try? fileManager.allocatedSizeOfDirectory(atUrl: pathUrl) {
+                result += dirSize
+            } else if let fileSize = try? fileManager.allocatedSizeOfFile(at: pathUrl) {
+                result += fileSize
+            }
+        }
+        
+        self.size = .value(result)
+        return self.size
+    }
+    
     @discardableResult
     public func recalculateSizeIfNeeded() -> Size? {
         guard case .value(let size) = self.size else {
