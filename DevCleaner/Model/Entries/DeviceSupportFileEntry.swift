@@ -97,40 +97,41 @@ public final class DeviceSupportFileEntry: XcodeFileEntry {
     }
     
     private static func icon(for os: OSType, version: Version) -> Icon {
-        var result: Icon
+        let v = version.major
         
+        var result: Icon
         switch os {
             case .iOS:
-                if version.major >= 2 && version.major <= 18 || version.major == 26 {
-                    result = .image(name: "OS/iOS/\(version.major)")
+                if (2...18).contains(v) || (26...27).contains(v) {
+                    result = .image(name: "OS/iOS/\(v)")
                 } else {
                     result = .image(name: "OS/iOS/Generic")
                 }
             
             case .watchOS:
-                if version.major >= 2 && version.major <= 11 || version.major == 26 {
-                    result = .image(name: "OS/watchOS/\(version.major)")
+                if (2...11).contains(v) || (26...27).contains(v) {
+                    result = .image(name: "OS/watchOS/\(v)")
                 } else {
                     result = .image(name: "OS/watchOS/Generic")
                 }
             
             case .tvOS:
-                if version.major >= 9 && version.major <= 18 || version.major == 26 {
-                    result = .image(name: "OS/tvOS/\(version.major)")
+                if (9...18).contains(v) || (26...27).contains(v) {
+                    result = .image(name: "OS/tvOS/\(v)")
                 } else {
                     result = .image(name: "OS/tvOS/Generic")
                 }
                 
             case .macOS:
-                if version.major >= 12 && version.major <= 15 || version.major == 26 {
-                    result = .image(name: "OS/macOS/\(version.major)")
+                if (12...15).contains(v) || (26...27).contains(v) {
+                    result = .image(name: "OS/macOS/\(v)")
                 } else {
                     result = .image(name: "OS/macOS/Generic")
                 }
                 
             case .visionOS:
-                if version.major >= 2 && version.major <= 2 || version.major == 26 {
-                    result = .image(name: "OS/visionOS/\(version.major)")
+                if v == 2 || (26...27).contains(v) {
+                    result = .image(name: "OS/visionOS/\(v)")
                 } else {
                     result = .image(name: "OS/visionOS/Generic")
                 }
