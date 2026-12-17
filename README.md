@@ -45,6 +45,12 @@ we would use them again.
 Modern Xcodes are caching documentation that is accessed via the web. Unfortunately older caches are not cleaned up by Xcode and significant 
 amount of space may be wasted due to that.
 
+### UserData Cache
+
+Xcode also keeps some regenerable data in `~/Library/Developer/Xcode/UserData`, including SwiftUI previews, Interface Builder preview simulator
+devices and downloaded capabilities metadata. DevCleaner only targets explicit cache folders here and does not remove editor preferences or other
+persistent user settings.
+
 ### Old Simulator & Device Logs
 
 Old device logs & crashes databases, only most recent ones are needed. It seems that new versions of Xcodes migrates old logs database, but keeping older ones on disk.
