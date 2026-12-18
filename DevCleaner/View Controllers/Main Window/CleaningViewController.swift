@@ -23,6 +23,7 @@ import Cocoa
 // MARK: Cleaning view controller delegate
 internal protocol CleaningViewControllerDelegate: AnyObject {
     func cleaningDidFinish(_ vc: CleaningViewController)
+    func cleaningDidRequestRescan(_ vc: CleaningViewController)
 }
 
 // MARK: - Cleaning view controller
@@ -33,13 +34,21 @@ internal final class CleaningViewController: NSViewController {
         
         case idle(title: String, progress: Double)
         case working(title: String, details: String, progress: Double)
+        case finished
     }
     
     // MARK: Properties & outlets
+    @IBOutlet private weak var cleaningView: NSView!
     @IBOutlet private weak var headerLabel: NSTextField!
     @IBOutlet private weak var currentFileLabel: NSTextField!
     @IBOutlet private weak var progressIndicator: NSProgressIndicator!
     
+    @IBOutlet private weak var completionView: NSView!
+    @IBOutlet private weak var completionLabel: NSTextField!
+    @IBOutlet private weak var closeButton: NSButton!
+    @IBOutlet private weak var quitButton: NSButton!
+
+    internal var bytesToClean: Int64 = 0
     internal weak var delegate: CleaningViewControllerDelegate?
     
     internal var state: State = .undefined {
@@ -66,6 +75,10 @@ internal final class CleaningViewController: NSViewController {
         super.viewDidAppear()
         
         self.view.window?.styleMask.remove(.resizable)
+        
+        if !self.completionView.isHidden {
+            self.view.window?.defaultButtonCell = self.closeButton.cell as? NSButtonCell
+        }
     }
     
     // MARK: Updating state
@@ -87,25 +100,53 @@ internal final class CleaningViewController: NSViewController {
                 
                 self.progressIndicator.doubleValue = progress
             
+            case .finished:
+                self.showCompletion()
+
             case .undefined:
                 assert(false, "CleaningViewController: Cannot update to state 'undefined'")
         }
     }
     
-    // MARK: Action
-    @IBAction func dismissCleaningView(_ sender: Any) {
-        self.dismiss(sender)
-        
-        self.delegate?.cleaningDidFinish(self)
+    private func showCompletion() {
+        let formatter = ByteCountFormatter()
+        formatter.countStyle = .file
+        formatter.allowsNonnumericFormatting = false
+        self.completionLabel.stringValue = "Cleaning completed! \(formatter.string(fromByteCount: self.bytesToClean)) reclaimed!"
+
+        self.progressIndicator.stopAnimation(self)
+        self.cleaningView.isHidden = true
+        self.completionView.isHidden = false
+
+        self.closeButton.keyEquivalent = "\r"
+        self.view.window?.defaultButtonCell = self.closeButton.cell as? NSButtonCell
     }
-    
-    @IBAction func stopCleaning(_ sender: Any) {
+
+    private func playCompletionSound() {
+        guard let sound = NSSound(named: "Blow") else {
+            log.error("CleaningViewController: Completion sound 'Blow' not found!")
+            return
+        }
+
+        sound.play()
+    }
+
+    // MARK: Actions
+    @IBAction private func close(_ sender: NSButton) {
+        sender.isEnabled = false
+        self.quitButton.isEnabled = false
         self.dismiss(sender)
-        
-        self.delegate?.cleaningDidFinish(self)
+
+        self.delegate?.cleaningDidRequestRescan(self)
+    }
+
+    @IBAction private func quit(_ sender: NSButton) {
+        self.view.window?.preventsApplicationTerminationWhenModal = false
+        NSApplication.shared.terminate(sender)
     }
 }
 
+// MARK: Xcode files delete delegate
 extension CleaningViewController: XcodeFilesDeleteDelegate {
     func deleteWillBegin(xcodeFiles: XcodeFiles) {
         DispatchQueue.main.async {
@@ -140,12 +181,14 @@ extension CleaningViewController: XcodeFilesDeleteDelegate {
     
     func deleteDidFinish(xcodeFiles: XcodeFiles) {
         DispatchQueue.main.async {
-            self.state = .idle(title: "Finished!", progress: 100.0)
+            self.state = .finished
             
-            // wait a little bit and then dismiss to avoid too abtrupt transition
-            DispatchQueue.main.asyncAfter(wallDeadline: DispatchWallTime.now() + 0.5) {
-                self.dismiss(self)
-                self.delegate?.cleaningDidFinish(self)
+            self.playCompletionSound()
+            self.delegate?.cleaningDidFinish(self)
+            
+            // ask after a little delay to let user enjoy their finished clean
+            DispatchQueue.main.asyncAfter(wallDeadline: DispatchWallTime.now() + 2.0) {
+                ReviewRequests.shared.requestReviewIfNeeded()
             }
         }
     }

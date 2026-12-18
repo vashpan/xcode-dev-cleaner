@@ -141,6 +141,7 @@ final class MainViewController: NSViewController {
     // MARK: Navigation
     private func prepareCleaningView(with segue: NSStoryboardSegue) {
         if let cleaningViewController = segue.destinationController as? CleaningViewController {
+            cleaningViewController.bytesToClean = self.xcodeFiles?.selectedSize ?? 0
             cleaningViewController.state = .idle(title: "Initialization...", progress: 0.0)
             cleaningViewController.delegate = self
             
@@ -289,15 +290,6 @@ final class MainViewController: NSViewController {
         DispatchQueue.global(qos: .userInitiated).async {
             xcodeFiles.scanFiles(in: xcodeFiles.locations.keys.map { $0 })
         }
-    }
-    
-    private func playCompletionSound() {
-        guard let sound = NSSound(named: "Blow") else {
-            log.error("MainViewController: Completion sound 'Blow' not found!")
-            return
-        }
-        
-        sound.play()
     }
     
     private func formatBytesToString(bytes: Int64) -> String {
@@ -639,13 +631,11 @@ extension MainViewController: XcodeEntryCellViewDelegate {
 // MARK: CleaningViewControllerDelegate implememntation
 extension MainViewController: CleaningViewControllerDelegate {
     func cleaningDidFinish(_ vc: CleaningViewController) {
-        self.playCompletionSound()
-        self.startScan()
         
-        // ask after a little delay to let user enjoy their finished clean
-        DispatchQueue.main.asyncAfter(wallDeadline: DispatchWallTime.now() + 2.0) {
-            ReviewRequests.shared.requestReviewIfNeeded()
-        }
+    }
+
+    func cleaningDidRequestRescan(_ vc: CleaningViewController) {
+        self.startScan()
     }
 }
 

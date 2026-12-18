@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.Cocoa.Storyboard.XIB" version="3.0" toolsVersion="24412" targetRuntime="MacOSX.Cocoa" propertyAccessControl="none" useAutolayout="YES" initialViewController="B8D-0N-5wS">
+<document type="com.apple.InterfaceBuilder3.Cocoa.Storyboard.XIB" version="3.0" toolsVersion="25509" targetRuntime="MacOSX.Cocoa" propertyAccessControl="none" useAutolayout="YES" initialViewController="B8D-0N-5wS">
     <dependencies>
         <deployment identifier="macosx"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.CocoaPlugin" version="24412"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.CocoaPlugin" version="25509"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <scenes>
@@ -204,8 +204,8 @@
                     <view key="view" wantsLayer="YES" misplaced="YES" translatesAutoresizingMaskIntoConstraints="NO" id="m2S-Jp-Qdl">
                         <rect key="frame" x="0.0" y="0.0" width="476" height="686"/>
                         <subviews>
-                            <button verticalHuggingPriority="750" ambiguous="YES" translatesAutoresizingMaskIntoConstraints="NO" id="qY4-v6-aG6" userLabel="Clean Button">
-                                <rect key="frame" x="383" y="20" width="80" height="24"/>
+                            <button verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="qY4-v6-aG6" userLabel="Clean Button">
+                                <rect key="frame" x="390" y="20" width="70" height="24"/>
                                 <buttonCell key="cell" type="push" title="Clean..." bezelStyle="rounded" alignment="center" enabled="NO" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="wpS-RA-DUz">
                                     <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
                                     <font key="font" metaFont="system"/>
@@ -218,12 +218,12 @@ DQ
                                 </connections>
                             </button>
                             <customView translatesAutoresizingMaskIntoConstraints="NO" id="eBx-hh-WZ7" userLabel="Main Views Container">
-                                <rect key="frame" x="20" y="98" width="416" height="400"/>
+                                <rect key="frame" x="20" y="98" width="440" height="400"/>
                                 <subviews>
                                     <scrollView autohidesScrollers="YES" horizontalLineScroll="21" horizontalPageScroll="10" verticalLineScroll="21" verticalPageScroll="10" usesPredominantAxisScrolling="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ynz-vf-S6e">
-                                        <rect key="frame" x="0.0" y="0.0" width="416" height="400"/>
+                                        <rect key="frame" x="0.0" y="0.0" width="440" height="400"/>
                                         <clipView key="contentView" drawsBackground="NO" id="dr2-Zy-P8I">
-                                            <rect key="frame" x="1" y="1" width="414" height="398"/>
+                                            <rect key="frame" x="1" y="1" width="438" height="398"/>
                                             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                             <subviews>
                                                 <outlineView verticalHuggingPriority="750" allowsExpansionToolTips="YES" columnAutoresizingStyle="lastColumnOnly" columnReordering="NO" multipleSelection="NO" emptySelection="NO" autosaveColumns="NO" rowHeight="18" rowSizeStyle="automatic" headerView="v75-Hl-aeO" viewBased="YES" indentationPerLevel="18" outlineTableColumn="WoQ-aT-xsT" id="xU2-il-hl0">
@@ -268,7 +268,7 @@ DQ
                                                                             </constraints>
                                                                             <imageCell key="cell" refusesFirstResponder="YES" alignment="left" imageScaling="proportionallyUpOrDown" image="NSFolder" id="lhf-9j-XIn"/>
                                                                         </imageView>
-                                                                        <textField focusRingType="none" verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" translatesAutoresizingMaskIntoConstraints="NO" id="bIy-yJ-gOB">
+                                                                        <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" translatesAutoresizingMaskIntoConstraints="NO" id="bIy-yJ-gOB">
                                                                             <rect key="frame" x="54" y="1" width="103" height="16"/>
                                                                             <textFieldCell key="cell" lineBreakMode="truncatingTail" sendsActionOnEndEditing="YES" title="Xcode File Entry" id="Ei6-4h-Mtz">
                                                                                 <font key="font" metaFont="system"/>
@@ -310,7 +310,7 @@ DQ
                                                                     <rect key="frame" x="508" y="1" width="95" height="17"/>
                                                                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                                                     <subviews>
-                                                                        <textField focusRingType="none" verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" translatesAutoresizingMaskIntoConstraints="NO" id="rz5-mq-2Ix">
+                                                                        <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" translatesAutoresizingMaskIntoConstraints="NO" id="rz5-mq-2Ix">
                                                                             <rect key="frame" x="0.0" y="1" width="93" height="16"/>
                                                                             <textFieldCell key="cell" lineBreakMode="truncatingTail" sendsActionOnEndEditing="YES" alignment="right" placeholderString="Size" id="B9I-jq-BbO">
                                                                                 <font key="font" metaFont="system"/>
@@ -340,8 +340,8 @@ DQ
                                             </subviews>
                                             <nil key="backgroundColor"/>
                                         </clipView>
-                                        <scroller key="horizontalScroller" wantsLayer="YES" verticalHuggingPriority="750" doubleValue="0.002631578947368421" horizontal="YES" id="p1y-QG-xIv">
-                                            <rect key="frame" x="1" y="382" width="414" height="17"/>
+                                        <scroller key="horizontalScroller" wantsLayer="YES" verticalHuggingPriority="750" horizontal="YES" id="p1y-QG-xIv">
+                                            <rect key="frame" x="1" y="382" width="438" height="17"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                         </scroller>
                                         <scroller key="verticalScroller" hidden="YES" wantsLayer="YES" verticalHuggingPriority="750" horizontal="NO" id="3Uz-J4-Lkn">
@@ -354,9 +354,9 @@ DQ
                                         </tableHeaderView>
                                     </scrollView>
                                     <customView translatesAutoresizingMaskIntoConstraints="NO" id="Ck5-KW-Rls" userLabel="Access Warnings View">
-                                        <rect key="frame" x="-75" y="136" width="566" height="128"/>
+                                        <rect key="frame" x="-63" y="136" width="566" height="128"/>
                                         <subviews>
-                                            <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="WG2-fv-9kB">
+                                            <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="WG2-fv-9kB">
                                                 <rect key="frame" x="18" y="84" width="530" height="24"/>
                                                 <textFieldCell key="cell" allowsUndo="NO" alignment="center" title="Warning Title" id="cfA-tY-qwr">
                                                     <font key="font" metaFont="system" size="20"/>
@@ -364,7 +364,7 @@ DQ
                                                     <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
                                                 </textFieldCell>
                                             </textField>
-                                            <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="xdS-lQ-DR2">
+                                            <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="xdS-lQ-DR2">
                                                 <rect key="frame" x="81" y="60" width="404" height="16"/>
                                                 <constraints>
                                                     <constraint firstAttribute="width" constant="400" id="wXX-ZL-O35"/>
@@ -396,7 +396,7 @@ DQ
                                         </constraints>
                                     </customView>
                                     <progressIndicator hidden="YES" wantsLayer="YES" horizontalHuggingPriority="750" verticalHuggingPriority="750" maxValue="100" bezeled="NO" indeterminate="YES" style="spinning" translatesAutoresizingMaskIntoConstraints="NO" id="kWj-vG-o6z">
-                                        <rect key="frame" x="192" y="184" width="32" height="32"/>
+                                        <rect key="frame" x="204" y="184" width="32" height="32"/>
                                     </progressIndicator>
                                 </subviews>
                                 <constraints>
@@ -419,8 +419,8 @@ DQ
                                 </constraints>
                                 <imageCell key="cell" refusesFirstResponder="YES" alignment="left" imageScaling="proportionallyUpOrDown" image="DevCleanerIcon" id="guH-2t-Xph"/>
                             </imageView>
-                            <textField focusRingType="none" verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" translatesAutoresizingMaskIntoConstraints="NO" id="RaE-kH-QJe">
-                                <rect key="frame" x="93" y="518" width="345" height="128"/>
+                            <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" translatesAutoresizingMaskIntoConstraints="NO" id="RaE-kH-QJe">
+                                <rect key="frame" x="93" y="518" width="369" height="128"/>
                                 <textFieldCell key="cell" sendsActionOnEndEditing="YES" id="AcK-WQ-6Fn">
                                     <font key="font" metaFont="system"/>
                                     <string key="title">Xcode generates large amount of cached data that could be beneficial to development speed but also tends to consume large amount of data on your hard drive. This tool allows to clean those caches allowing you to decide what you need and what not.  There's absolutely no warranty and you're using this tool for your responsibility!</string>
@@ -428,15 +428,15 @@ DQ
                                     <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
                                 </textFieldCell>
                             </textField>
-                            <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="pF6-87-JUR" userLabel="Info Header Label">
-                                <rect key="frame" x="93" y="654" width="345" height="16"/>
+                            <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="pF6-87-JUR" userLabel="Info Header Label">
+                                <rect key="frame" x="93" y="654" width="369" height="16"/>
                                 <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" title="Clean your Xcode cache files" id="8Ix-rm-3dw">
                                     <font key="font" metaFont="systemBold"/>
                                     <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
                                     <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
                                 </textFieldCell>
                             </textField>
-                            <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="7x4-OM-pal">
+                            <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="7x4-OM-pal">
                                 <rect key="frame" x="18" y="73" width="110" height="17"/>
                                 <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" title="Selected: 0 bytes" id="hwC-p3-Jb6">
                                     <font key="font" metaFont="system"/>
@@ -445,10 +445,10 @@ DQ
                                 </textFieldCell>
                             </textField>
                             <box verticalHuggingPriority="750" boxType="separator" translatesAutoresizingMaskIntoConstraints="NO" id="0Yp-uh-F76">
-                                <rect key="frame" x="20" y="62" width="416" height="5"/>
+                                <rect key="frame" x="20" y="62" width="440" height="5"/>
                             </box>
-                            <button horizontalHuggingPriority="750" verticalHuggingPriority="750" ambiguous="YES" translatesAutoresizingMaskIntoConstraints="NO" id="S06-6o-y2V">
-                                <rect key="frame" x="17" y="20" width="25" height="24"/>
+                            <button horizontalHuggingPriority="750" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="S06-6o-y2V">
+                                <rect key="frame" x="20" y="20" width="24" height="24"/>
                                 <buttonCell key="cell" type="help" bezelStyle="helpButton" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="pba-GW-CWa">
                                     <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
                                     <font key="font" metaFont="system"/>
@@ -457,16 +457,16 @@ DQ
                                     <segue destination="vw0-GD-BIK" kind="show" id="Z7o-S0-JxT"/>
                                 </connections>
                             </button>
-                            <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="lXf-LO-pmC">
-                                <rect key="frame" x="352" y="73" width="86" height="17"/>
+                            <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="lXf-LO-pmC">
+                                <rect key="frame" x="376" y="73" width="86" height="17"/>
                                 <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="right" title="Total: 0 bytes" id="4fM-lu-IeX">
                                     <font key="font" metaFont="system"/>
                                     <color key="textColor" name="disabledControlTextColor" catalog="System" colorSpace="catalog"/>
                                     <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
                                 </textFieldCell>
                             </textField>
-                            <button verticalHuggingPriority="750" ambiguous="YES" translatesAutoresizingMaskIntoConstraints="NO" id="nSL-jb-aDV">
-                                <rect key="frame" x="48" y="11" width="84" height="24"/>
+                            <button verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="nSL-jb-aDV">
+                                <rect key="frame" x="52" y="11" width="94" height="24"/>
                                 <buttonCell key="cell" type="roundRect" title="🤓 Tip me..." bezelStyle="roundedRect" alignment="center" state="on" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="pdM-2l-xC7">
                                     <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
                                     <font key="font" metaFont="cellTitle"/>
@@ -475,8 +475,8 @@ DQ
                                     <segue destination="IAy-IY-fju" kind="sheet" identifier="ShowDonateView" id="Cil-hi-CVA"/>
                                 </connections>
                             </button>
-                            <button verticalHuggingPriority="750" ambiguous="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Jk9-Oc-a0l">
-                                <rect key="frame" x="140" y="11" width="58" height="24"/>
+                            <button verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="Jk9-Oc-a0l">
+                                <rect key="frame" x="154" y="11" width="68" height="24"/>
                                 <buttonCell key="cell" type="roundRect" title="Share..." bezelStyle="roundedRect" alignment="center" state="on" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="3Q1-Dr-Ffd">
                                     <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
                                     <font key="font" metaFont="cellTitle"/>
@@ -485,8 +485,8 @@ DQ
                                     <action selector="share:" target="XfG-lQ-9wD" id="aRp-JJ-ArC"/>
                                 </connections>
                             </button>
-                            <button verticalHuggingPriority="750" ambiguous="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Mia-rv-zCw">
-                                <rect key="frame" x="206" y="11" width="64" height="24"/>
+                            <button verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="Mia-rv-zCw">
+                                <rect key="frame" x="230" y="11" width="70" height="24"/>
                                 <buttonCell key="cell" type="roundRect" title="Follow..." bezelStyle="roundedRect" imagePosition="leading" alignment="center" state="on" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="kAe-M1-9nY">
                                     <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
                                     <font key="font" metaFont="cellTitle"/>
@@ -496,8 +496,8 @@ DQ
                                     <outlet property="menu" destination="OsU-g0-uj3" id="uw0-Jd-qb0"/>
                                 </connections>
                             </button>
-                            <button verticalHuggingPriority="750" ambiguous="YES" translatesAutoresizingMaskIntoConstraints="NO" id="jjO-ih-b0v">
-                                <rect key="frame" x="278" y="11" width="64" height="24"/>
+                            <button verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="jjO-ih-b0v">
+                                <rect key="frame" x="308" y="11" width="74" height="24"/>
                                 <buttonCell key="cell" type="roundRect" title="Review..." bezelStyle="roundedRect" alignment="center" state="on" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="Ee3-8t-HIR">
                                     <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
                                     <font key="font" metaFont="cellTitle"/>
@@ -506,8 +506,8 @@ DQ
                                     <action selector="openAppReview:" target="XfG-lQ-9wD" id="e3r-g9-cw2"/>
                                 </connections>
                             </button>
-                            <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" ambiguous="YES" translatesAutoresizingMaskIntoConstraints="NO" id="qHE-u2-bEP">
-                                <rect key="frame" x="46" y="41" width="404" height="15"/>
+                            <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="qHE-u2-bEP">
+                                <rect key="frame" x="50" y="41" width="404" height="15"/>
                                 <constraints>
                                     <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="400" id="Njh-fQ-xCA"/>
                                 </constraints>
@@ -623,15 +623,15 @@ DQ
             <objects>
                 <viewController id="IAy-IY-fju" customClass="DonationViewController" customModule="DevCleaner" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" id="hK8-Ap-qEC">
-                        <rect key="frame" x="0.0" y="0.0" width="430" height="205"/>
+                        <rect key="frame" x="0.0" y="0.0" width="430" height="225"/>
                         <autoresizingMask key="autoresizingMask"/>
                         <subviews>
                             <customView fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="fty-ns-5pG" userLabel="Donations View">
-                                <rect key="frame" x="0.0" y="44" width="430" height="161"/>
+                                <rect key="frame" x="0.0" y="44" width="430" height="181"/>
                                 <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                 <subviews>
                                     <button tag="1" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="qkx-cL-erD" userLabel="Small Donation Button">
-                                        <rect key="frame" x="20" y="11" width="100" height="80"/>
+                                        <rect key="frame" x="20" y="28" width="100" height="80"/>
                                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                                         <buttonCell key="cell" type="smallSquare" title="$1.99" bezelStyle="smallSquare" imagePosition="overlaps" alignment="center" lineBreakMode="truncatingTail" state="on" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="D1f-mI-CJi">
                                             <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
@@ -642,7 +642,7 @@ DQ
                                         </connections>
                                     </button>
                                     <button tag="2" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="sCP-cr-bKl" userLabel="Medium Donation Button">
-                                        <rect key="frame" x="164" y="11" width="100" height="80"/>
+                                        <rect key="frame" x="164" y="28" width="100" height="80"/>
                                         <autoresizingMask key="autoresizingMask" flexibleMinX="YES" flexibleMaxX="YES" flexibleMinY="YES"/>
                                         <buttonCell key="cell" type="smallSquare" title="$3.99" bezelStyle="smallSquare" imagePosition="overlaps" alignment="center" lineBreakMode="truncatingTail" state="on" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="Jsq-KV-oD3">
                                             <behavior key="behavior" pushIn="YES" changeContents="YES" lightByContents="YES"/>
@@ -653,7 +653,7 @@ DQ
                                         </connections>
                                     </button>
                                     <button tag="3" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="9GG-LA-6s0" userLabel="Big Donation Button">
-                                        <rect key="frame" x="310" y="10" width="100" height="80"/>
+                                        <rect key="frame" x="310" y="27" width="100" height="80"/>
                                         <autoresizingMask key="autoresizingMask" flexibleMinX="YES" flexibleMinY="YES"/>
                                         <buttonCell key="cell" type="smallSquare" title="$9.99" bezelStyle="smallSquare" imagePosition="overlaps" alignment="center" lineBreakMode="truncatingTail" state="on" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="jaV-nX-mQ3">
                                             <behavior key="behavior" pushIn="YES" changeContents="YES" lightByContents="YES"/>
@@ -663,8 +663,8 @@ DQ
                                             <action selector="buyProduct:" target="IAy-IY-fju" id="yZU-8t-GgH"/>
                                         </connections>
                                     </button>
-                                    <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="8hs-MD-87I">
-                                        <rect key="frame" x="18" y="124" width="394" height="17"/>
+                                    <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="8hs-MD-87I">
+                                        <rect key="frame" x="18" y="144" width="394" height="17"/>
                                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                                         <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" title="If you think this app helped you, consider a small tip" id="qCK-kW-qFt">
                                             <font key="font" metaFont="systemBold"/>
@@ -672,8 +672,8 @@ DQ
                                             <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
                                         </textFieldCell>
                                     </textField>
-                                    <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="BTd-49-WSb">
-                                        <rect key="frame" x="18" y="103" width="394" height="17"/>
+                                    <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="BTd-49-WSb">
+                                        <rect key="frame" x="18" y="123" width="394" height="17"/>
                                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                                         <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" title="You saved total of 100,0GB thanks to DevCleaner!" allowsEditingTextAttributes="YES" id="eYP-cA-BOu">
                                             <font key="font" metaFont="system"/>
@@ -684,7 +684,7 @@ DQ
                                 </subviews>
                             </customView>
                             <button verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="oxG-i5-oR5">
-                                <rect key="frame" x="341" y="8" width="75" height="32"/>
+                                <rect key="frame" x="335" y="20" width="75" height="32"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMinX="YES" flexibleMaxY="YES"/>
                                 <buttonCell key="cell" type="push" title="Close" bezelStyle="rounded" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="eUl-ij-CuY">
                                     <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
@@ -717,48 +717,137 @@ DQ
             <objects>
                 <viewController id="clE-D7-ddV" customClass="CleaningViewController" customModule="DevCleaner" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" autoresizesSubviews="NO" id="Qar-gS-3Or">
-                        <rect key="frame" x="0.0" y="0.0" width="456" height="122"/>
+                        <rect key="frame" x="0.0" y="0.0" width="456" height="150"/>
                         <autoresizingMask key="autoresizingMask"/>
                         <subviews>
-                            <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="82I-5P-ih8">
-                                <rect key="frame" x="18" y="86" width="420" height="16"/>
-                                <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" title="Cleaning Xcode cache files..." id="c30-6z-VCU">
-                                    <font key="font" metaFont="systemBold"/>
-                                    <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
-                                    <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
-                                </textFieldCell>
-                            </textField>
-                            <progressIndicator wantsLayer="YES" maxValue="100" style="bar" translatesAutoresizingMaskIntoConstraints="NO" id="o5G-Pd-N6U">
-                                <rect key="frame" x="20" y="20" width="416" height="20"/>
-                            </progressIndicator>
-                            <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="Qj2-Iq-HeV">
-                                <rect key="frame" x="18" y="48" width="420" height="16"/>
+                            <customView translatesAutoresizingMaskIntoConstraints="NO" id="cln-01-Prg" userLabel="Cleaning">
+                                <rect key="frame" x="0.0" y="0.0" width="456" height="150"/>
+                                <subviews>
+                                    <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="82I-5P-ih8">
+                                        <rect key="frame" x="18" y="114" width="420" height="16"/>
+                                        <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" title="Cleaning Xcode cache files..." id="c30-6z-VCU">
+                                            <font key="font" metaFont="systemBold"/>
+                                            <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
+                                            <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
+                                        </textFieldCell>
+                                    </textField>
+                                    <progressIndicator wantsLayer="YES" maxValue="100" style="bar" translatesAutoresizingMaskIntoConstraints="NO" id="o5G-Pd-N6U">
+                                        <rect key="frame" x="20" y="20" width="416" height="20"/>
+                                    </progressIndicator>
+                                    <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="Qj2-Iq-HeV">
+                                        <rect key="frame" x="18" y="48" width="420" height="16"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" relation="lessThanOrEqual" constant="416" id="jn5-uL-Pn2"/>
+                                        </constraints>
+                                        <textFieldCell key="cell" lineBreakMode="truncatingTail" allowsUndo="NO" sendsActionOnEndEditing="YES" title="Initialization..." usesSingleLineMode="YES" id="V0B-U5-CwY">
+                                            <font key="font" metaFont="system"/>
+                                            <color key="textColor" name="disabledControlTextColor" catalog="System" colorSpace="catalog"/>
+                                            <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
+                                        </textFieldCell>
+                                    </textField>
+                                </subviews>
                                 <constraints>
-                                    <constraint firstAttribute="width" relation="lessThanOrEqual" constant="416" id="jn5-uL-Pn2"/>
+                                    <constraint firstItem="o5G-Pd-N6U" firstAttribute="top" secondItem="Qj2-Iq-HeV" secondAttribute="bottom" constant="8" id="0yu-Ig-7xC"/>
+                                    <constraint firstItem="o5G-Pd-N6U" firstAttribute="leading" secondItem="cln-01-Prg" secondAttribute="leading" constant="20" id="NyL-Dl-80h"/>
+                                    <constraint firstAttribute="trailing" secondItem="82I-5P-ih8" secondAttribute="trailing" constant="20" id="PZ2-Mu-eKi"/>
+                                    <constraint firstItem="Qj2-Iq-HeV" firstAttribute="leading" secondItem="cln-01-Prg" secondAttribute="leading" constant="20" id="Z6V-3Y-BPi"/>
+                                    <constraint firstItem="82I-5P-ih8" firstAttribute="leading" secondItem="cln-01-Prg" secondAttribute="leading" constant="20" id="hnU-V6-Wv5"/>
+                                    <constraint firstAttribute="trailing" secondItem="o5G-Pd-N6U" secondAttribute="trailing" constant="20" id="imS-q5-QBQ"/>
+                                    <constraint firstAttribute="bottom" secondItem="o5G-Pd-N6U" secondAttribute="bottom" constant="20" id="nRi-pq-ha0"/>
+                                    <constraint firstAttribute="trailing" secondItem="Qj2-Iq-HeV" secondAttribute="trailing" constant="20" id="uDh-Y7-aS9"/>
+                                    <constraint firstItem="82I-5P-ih8" firstAttribute="top" secondItem="cln-01-Prg" secondAttribute="top" constant="20" id="uzl-jV-pCW"/>
                                 </constraints>
-                                <textFieldCell key="cell" lineBreakMode="truncatingTail" allowsUndo="NO" sendsActionOnEndEditing="YES" title="Deleting: Something/Foo/Bar..." usesSingleLineMode="YES" id="V0B-U5-CwY">
-                                    <font key="font" metaFont="system"/>
-                                    <color key="textColor" name="disabledControlTextColor" catalog="System" colorSpace="catalog"/>
-                                    <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
-                                </textFieldCell>
-                            </textField>
+                            </customView>
+                            <customView hidden="YES" translatesAutoresizingMaskIntoConstraints="NO" id="cln-02-Cmp" userLabel="Completion">
+                                <rect key="frame" x="0.0" y="0.0" width="456" height="150"/>
+                                <subviews>
+                                    <box boxType="custom" borderWidth="0.0" cornerRadius="16" titlePosition="noTitle" translatesAutoresizingMaskIntoConstraints="NO" id="cln-03-Bdg" userLabel="Icon Background">
+                                        <rect key="frame" x="212" y="102" width="32" height="32"/>
+                                        <view key="contentView" id="cln-04-Inr">
+                                            <rect key="frame" x="0.0" y="0.0" width="32" height="32"/>
+                                            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                                        </view>
+                                        <constraints>
+                                            <constraint firstAttribute="width" constant="32" id="cln-05-Bdw"/>
+                                            <constraint firstAttribute="height" constant="32" id="cln-06-Bdh"/>
+                                        </constraints>
+                                        <color key="fillColor" name="systemGreenColor" catalog="System" colorSpace="catalog"/>
+                                    </box>
+                                    <imageView translatesAutoresizingMaskIntoConstraints="NO" id="cln-07-Tck">
+                                        <rect key="frame" x="219" y="107" width="18" height="22"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" constant="18" id="cln-08-Tkw"/>
+                                            <constraint firstAttribute="height" constant="18" id="cln-09-Tkh"/>
+                                        </constraints>
+                                        <imageCell key="cell" refusesFirstResponder="YES" alignment="center" imageScaling="proportionallyUpOrDown" image="checkmark" catalog="system" id="cln-10-Tkc"/>
+                                        <color key="contentTintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                    </imageView>
+                                    <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="cln-11-Sum">
+                                        <rect key="frame" x="62" y="65" width="332" height="21"/>
+                                        <textFieldCell key="cell" lineBreakMode="truncatingTail" alignment="center" title="Cleaning completed! 1.2 GB reclaimed!" usesSingleLineMode="YES" id="cln-12-Smc">
+                                            <font key="font" metaFont="systemSemibold" size="18"/>
+                                            <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
+                                            <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
+                                        </textFieldCell>
+                                    </textField>
+                                    <button verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="cln-17-Cls" userLabel="Quit Button">
+                                        <rect key="frame" x="229" y="20" width="123" height="24"/>
+                                        <buttonCell key="cell" type="push" title="Quit DevCleaner" bezelStyle="rounded" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="cln-18-Clc">
+                                            <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                                            <font key="font" metaFont="system"/>
+                                        </buttonCell>
+                                        <connections>
+                                            <action selector="quit:" target="clE-D7-ddV" id="cln-19-Cla"/>
+                                        </connections>
+                                    </button>
+                                    <button verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="cln-13-Rsc" userLabel="Close Button">
+                                        <rect key="frame" x="360" y="20" width="76" height="24"/>
+                                        <buttonCell key="cell" type="push" title="Close" bezelStyle="rounded" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="cln-15-Rcc">
+                                            <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                                            <font key="font" metaFont="system"/>
+                                        </buttonCell>
+                                        <constraints>
+                                            <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="76" id="cln-14-Rsw"/>
+                                        </constraints>
+                                        <connections>
+                                            <action selector="close:" target="clE-D7-ddV" id="cln-16-Rsa"/>
+                                        </connections>
+                                    </button>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstItem="cln-03-Bdg" firstAttribute="top" secondItem="cln-02-Cmp" secondAttribute="top" constant="16" id="cln-20-Btp"/>
+                                    <constraint firstItem="cln-03-Bdg" firstAttribute="centerX" secondItem="cln-02-Cmp" secondAttribute="centerX" id="cln-21-Bcx"/>
+                                    <constraint firstItem="cln-07-Tck" firstAttribute="centerX" secondItem="cln-03-Bdg" secondAttribute="centerX" id="cln-22-Tcx"/>
+                                    <constraint firstItem="cln-07-Tck" firstAttribute="centerY" secondItem="cln-03-Bdg" secondAttribute="centerY" id="cln-23-Tcy"/>
+                                    <constraint firstItem="cln-11-Sum" firstAttribute="top" secondItem="cln-03-Bdg" secondAttribute="bottom" constant="16" id="cln-24-Stp"/>
+                                    <constraint firstItem="cln-11-Sum" firstAttribute="centerX" secondItem="cln-02-Cmp" secondAttribute="centerX" id="cln-25-Scx"/>
+                                    <constraint firstAttribute="trailing" secondItem="cln-13-Rsc" secondAttribute="trailing" constant="20" id="cln-26-Clt"/>
+                                    <constraint firstAttribute="bottom" secondItem="cln-13-Rsc" secondAttribute="bottom" constant="20" id="cln-27-Clb"/>
+                                    <constraint firstItem="cln-13-Rsc" firstAttribute="leading" secondItem="cln-17-Cls" secondAttribute="trailing" constant="8" id="cln-28-Bsp"/>
+                                    <constraint firstItem="cln-13-Rsc" firstAttribute="centerY" secondItem="cln-17-Cls" secondAttribute="centerY" id="cln-29-Bcy"/>
+                                </constraints>
+                            </customView>
                         </subviews>
                         <constraints>
-                            <constraint firstItem="o5G-Pd-N6U" firstAttribute="top" secondItem="Qj2-Iq-HeV" secondAttribute="bottom" constant="8" id="0yu-Ig-7xC"/>
-                            <constraint firstItem="o5G-Pd-N6U" firstAttribute="leading" secondItem="Qar-gS-3Or" secondAttribute="leading" constant="20" id="NyL-Dl-80h"/>
-                            <constraint firstAttribute="trailing" secondItem="82I-5P-ih8" secondAttribute="trailing" constant="20" id="PZ2-Mu-eKi"/>
-                            <constraint firstItem="Qj2-Iq-HeV" firstAttribute="leading" secondItem="Qar-gS-3Or" secondAttribute="leading" constant="20" id="Z6V-3Y-BPi"/>
-                            <constraint firstItem="82I-5P-ih8" firstAttribute="leading" secondItem="Qar-gS-3Or" secondAttribute="leading" constant="20" id="hnU-V6-Wv5"/>
-                            <constraint firstAttribute="trailing" secondItem="o5G-Pd-N6U" secondAttribute="trailing" constant="20" id="imS-q5-QBQ"/>
-                            <constraint firstAttribute="bottom" secondItem="o5G-Pd-N6U" secondAttribute="bottom" constant="20" id="nRi-pq-ha0"/>
-                            <constraint firstAttribute="trailing" secondItem="Qj2-Iq-HeV" secondAttribute="trailing" constant="20" id="uDh-Y7-aS9"/>
-                            <constraint firstItem="82I-5P-ih8" firstAttribute="top" secondItem="Qar-gS-3Or" secondAttribute="top" constant="20" id="uzl-jV-pCW"/>
+                            <constraint firstItem="cln-01-Prg" firstAttribute="top" secondItem="Qar-gS-3Or" secondAttribute="top" id="cln-31-Ptp"/>
+                            <constraint firstAttribute="bottom" secondItem="cln-01-Prg" secondAttribute="bottom" id="cln-32-Pbt"/>
+                            <constraint firstItem="cln-01-Prg" firstAttribute="leading" secondItem="Qar-gS-3Or" secondAttribute="leading" id="cln-33-Pld"/>
+                            <constraint firstAttribute="trailing" secondItem="cln-01-Prg" secondAttribute="trailing" id="cln-34-Ptr"/>
+                            <constraint firstItem="cln-02-Cmp" firstAttribute="top" secondItem="Qar-gS-3Or" secondAttribute="top" id="cln-35-Ctp"/>
+                            <constraint firstAttribute="bottom" secondItem="cln-02-Cmp" secondAttribute="bottom" id="cln-36-Cbt"/>
+                            <constraint firstItem="cln-02-Cmp" firstAttribute="leading" secondItem="Qar-gS-3Or" secondAttribute="leading" id="cln-37-Cld"/>
+                            <constraint firstAttribute="trailing" secondItem="cln-02-Cmp" secondAttribute="trailing" id="cln-38-Ctr"/>
                         </constraints>
                     </view>
                     <connections>
+                        <outlet property="cleaningView" destination="cln-01-Prg" id="cln-39-Pot"/>
+                        <outlet property="closeButton" destination="cln-13-Rsc" id="cln-40-Bot"/>
+                        <outlet property="completionLabel" destination="cln-11-Sum" id="cln-41-Lot"/>
+                        <outlet property="completionView" destination="cln-02-Cmp" id="cln-42-Cot"/>
                         <outlet property="currentFileLabel" destination="Qj2-Iq-HeV" id="KXB-yF-QQ3"/>
                         <outlet property="headerLabel" destination="82I-5P-ih8" id="7JL-PS-iJ2"/>
                         <outlet property="progressIndicator" destination="o5G-Pd-N6U" id="psz-bl-Gcy"/>
+                        <outlet property="quitButton" destination="cln-17-Cls" id="cln-43-Qot"/>
                     </connections>
                 </viewController>
                 <customObject id="Oez-2f-U02" userLabel="First Responder" customClass="NSResponder" sceneMemberID="firstResponder"/>
@@ -783,12 +872,13 @@ DQ
         </scene>
     </scenes>
     <resources>
-        <image name="DevCleanerIcon" width="256" height="256"/>
+        <image name="DevCleanerIcon" width="512" height="512"/>
         <image name="NSFolder" width="32" height="32"/>
         <image name="apple.terminal" catalog="system" width="18" height="14"/>
+        <image name="checkmark" catalog="system" width="14" height="13"/>
         <image name="document" catalog="system" width="14" height="16"/>
         <image name="finder" catalog="system" width="16" height="15"/>
-        <image name="gear" catalog="system" width="17" height="16"/>
+        <image name="gear" catalog="system" width="17" height="17"/>
         <image name="magnifyingglass" catalog="system" width="16" height="15"/>
         <image name="storefront" catalog="system" width="18" height="16"/>
     </resources>
