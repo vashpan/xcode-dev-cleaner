@@ -47,6 +47,7 @@ internal final class CleaningViewController: NSViewController {
     @IBOutlet private weak var completionLabel: NSTextField!
     @IBOutlet private weak var closeButton: NSButton!
     @IBOutlet private weak var quitButton: NSButton!
+    @IBOutlet private weak var tipMeButton: NSButton!
 
     internal var bytesToClean: Int64 = 0
     internal weak var delegate: CleaningViewControllerDelegate?
@@ -109,14 +110,16 @@ internal final class CleaningViewController: NSViewController {
     }
     
     private func showCompletion() {
+        self.progressIndicator.stopAnimation(self)
+        self.cleaningView.isHidden = true
+        self.completionView.isHidden = false
+
         let formatter = ByteCountFormatter()
         formatter.countStyle = .file
         formatter.allowsNonnumericFormatting = false
         self.completionLabel.stringValue = "Cleaning completed! \(formatter.string(fromByteCount: self.bytesToClean)) reclaimed!"
-
-        self.progressIndicator.stopAnimation(self)
-        self.cleaningView.isHidden = true
-        self.completionView.isHidden = false
+        
+        self.tipMeButton.isEnabled = Donations.shared.canMakeDonations
 
         self.closeButton.keyEquivalent = "\r"
         self.view.window?.defaultButtonCell = self.closeButton.cell as? NSButtonCell
@@ -135,6 +138,7 @@ internal final class CleaningViewController: NSViewController {
     @IBAction private func close(_ sender: NSButton) {
         sender.isEnabled = false
         self.quitButton.isEnabled = false
+        self.tipMeButton.isEnabled = false
         self.dismiss(sender)
 
         self.delegate?.cleaningDidRequestRescan(self)
