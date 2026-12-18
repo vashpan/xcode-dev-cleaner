@@ -45,6 +45,7 @@ internal final class CleaningViewController: NSViewController {
     
     @IBOutlet private weak var completionView: NSView!
     @IBOutlet private weak var completionLabel: NSTextField!
+    @IBOutlet private weak var completionCheckmark: NSImageView!
     @IBOutlet private weak var closeButton: NSButton!
     @IBOutlet private weak var quitButton: NSButton!
     @IBOutlet private weak var tipMeButton: NSButton!
@@ -63,6 +64,8 @@ internal final class CleaningViewController: NSViewController {
     // MARK: Initialization & overrides
     override func viewDidLoad() {
         super.viewDidLoad()
+
+        self.completionCheckmark.symbolConfiguration = .init(paletteColors: [.white, .systemGreen])
         
         // update first state we set
         self.update(state: self.state)
@@ -86,20 +89,11 @@ internal final class CleaningViewController: NSViewController {
     private func update(state: State) {
         switch state {
             case .idle(let title, let progress):
-                self.currentFileLabel.stringValue = title
-                
-                self.progressIndicator.isIndeterminate = false
-                self.progressIndicator.stopAnimation(self)
-                
-                self.progressIndicator.doubleValue = progress
+                self.updateProgress(progress: progress, message: title)
             
             case .working(let title, let details, let progress):
-                self.currentFileLabel.stringValue = "\(title): \(details)"
-                
-                self.progressIndicator.isIndeterminate = false
-                self.progressIndicator.stopAnimation(self)
-                
-                self.progressIndicator.doubleValue = progress
+                let message = "\(title): \(details)"
+                self.updateProgress(progress: progress, message: message)
             
             case .finished:
                 self.showCompletion()
@@ -109,20 +103,35 @@ internal final class CleaningViewController: NSViewController {
         }
     }
     
+    private func updateProgress(progress: Double, message: String) {
+        self.currentFileLabel.stringValue = message
+        
+        self.progressIndicator.isIndeterminate = false
+        self.progressIndicator.stopAnimation(self)
+        
+        self.progressIndicator.doubleValue = progress
+    }
+    
     private func showCompletion() {
+        // hide progress
         self.progressIndicator.stopAnimation(self)
         self.cleaningView.isHidden = true
         self.completionView.isHidden = false
 
+        // format final message
         let formatter = ByteCountFormatter()
         formatter.countStyle = .file
         formatter.allowsNonnumericFormatting = false
         self.completionLabel.stringValue = "Cleaning completed! \(formatter.string(fromByteCount: self.bytesToClean)) reclaimed!"
         
+        // prepare buttons
         self.tipMeButton.isEnabled = Donations.shared.canMakeDonations
 
         self.closeButton.keyEquivalent = "\r"
         self.view.window?.defaultButtonCell = self.closeButton.cell as? NSButtonCell
+
+        // animate checkmark
+        self.completionCheckmark.addSymbolEffect(.bounce.up.wholeSymbol, options: .nonRepeating)
     }
 
     private func playCompletionSound() {

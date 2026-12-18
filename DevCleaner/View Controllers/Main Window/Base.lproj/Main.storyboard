@@ -717,14 +717,14 @@ DQ
             <objects>
                 <viewController id="clE-D7-ddV" customClass="CleaningViewController" customModule="DevCleaner" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" autoresizesSubviews="NO" id="Qar-gS-3Or">
-                        <rect key="frame" x="0.0" y="0.0" width="456" height="160"/>
+                        <rect key="frame" x="0.0" y="0.0" width="456" height="170"/>
                         <autoresizingMask key="autoresizingMask"/>
                         <subviews>
                             <customView translatesAutoresizingMaskIntoConstraints="NO" id="cln-01-Prg" userLabel="Cleaning">
-                                <rect key="frame" x="0.0" y="0.0" width="456" height="160"/>
+                                <rect key="frame" x="0.0" y="0.0" width="456" height="170"/>
                                 <subviews>
                                     <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="82I-5P-ih8">
-                                        <rect key="frame" x="18" y="124" width="420" height="16"/>
+                                        <rect key="frame" x="18" y="134" width="420" height="16"/>
                                         <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" title="Cleaning Xcode cache files..." id="c30-6z-VCU">
                                             <font key="font" metaFont="systemBold"/>
                                             <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
@@ -759,31 +759,19 @@ DQ
                                 </constraints>
                             </customView>
                             <customView hidden="YES" translatesAutoresizingMaskIntoConstraints="NO" id="cln-02-Cmp" userLabel="Completion">
-                                <rect key="frame" x="0.0" y="0.0" width="456" height="160"/>
+                                <rect key="frame" x="0.0" y="0.0" width="456" height="170"/>
                                 <subviews>
-                                    <box boxType="custom" borderWidth="0.0" cornerRadius="16" titlePosition="noTitle" translatesAutoresizingMaskIntoConstraints="NO" id="cln-03-Bdg" userLabel="Icon Background">
-                                        <rect key="frame" x="212" y="112" width="32" height="32"/>
-                                        <view key="contentView" id="cln-04-Inr">
-                                            <rect key="frame" x="0.0" y="0.0" width="32" height="32"/>
-                                            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
-                                        </view>
-                                        <constraints>
-                                            <constraint firstAttribute="width" constant="32" id="cln-05-Bdw"/>
-                                            <constraint firstAttribute="height" constant="32" id="cln-06-Bdh"/>
-                                        </constraints>
-                                        <color key="fillColor" name="systemGreenColor" catalog="System" colorSpace="catalog"/>
-                                    </box>
                                     <imageView translatesAutoresizingMaskIntoConstraints="NO" id="cln-07-Tck">
-                                        <rect key="frame" x="219" y="117" width="18" height="22"/>
+                                        <rect key="frame" x="204" y="102" width="48" height="56"/>
                                         <constraints>
-                                            <constraint firstAttribute="width" constant="18" id="cln-08-Tkw"/>
-                                            <constraint firstAttribute="height" constant="18" id="cln-09-Tkh"/>
+                                            <constraint firstAttribute="width" constant="48" id="cln-08-Tkw"/>
+                                            <constraint firstAttribute="height" constant="48" id="cln-09-Tkh"/>
                                         </constraints>
-                                        <imageCell key="cell" refusesFirstResponder="YES" alignment="center" imageScaling="proportionallyUpOrDown" image="checkmark" catalog="system" id="cln-10-Tkc"/>
-                                        <color key="contentTintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <imageCell key="cell" refusesFirstResponder="YES" alignment="center" imageScaling="proportionallyUpOrDown" image="checkmark.seal.fill" catalog="system" id="cln-10-Tkc"/>
+                                        <color key="contentTintColor" name="systemGreenColor" catalog="System" colorSpace="catalog"/>
                                     </imageView>
                                     <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="cln-11-Sum">
-                                        <rect key="frame" x="62" y="75" width="332" height="21"/>
+                                        <rect key="frame" x="62" y="69" width="332" height="21"/>
                                         <textFieldCell key="cell" lineBreakMode="truncatingTail" alignment="center" title="Cleaning completed! 1.2 GB reclaimed!" usesSingleLineMode="YES" id="cln-12-Smc">
                                             <font key="font" metaFont="systemSemibold" size="18"/>
                                             <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
@@ -825,11 +813,9 @@ DQ
                                     </button>
                                 </subviews>
                                 <constraints>
-                                    <constraint firstItem="cln-03-Bdg" firstAttribute="top" secondItem="cln-02-Cmp" secondAttribute="top" constant="16" id="cln-20-Btp"/>
-                                    <constraint firstItem="cln-03-Bdg" firstAttribute="centerX" secondItem="cln-02-Cmp" secondAttribute="centerX" id="cln-21-Bcx"/>
-                                    <constraint firstItem="cln-07-Tck" firstAttribute="centerX" secondItem="cln-03-Bdg" secondAttribute="centerX" id="cln-22-Tcx"/>
-                                    <constraint firstItem="cln-07-Tck" firstAttribute="centerY" secondItem="cln-03-Bdg" secondAttribute="centerY" id="cln-23-Tcy"/>
-                                    <constraint firstItem="cln-11-Sum" firstAttribute="top" secondItem="cln-03-Bdg" secondAttribute="bottom" constant="16" id="cln-24-Stp"/>
+                                    <constraint firstItem="cln-07-Tck" firstAttribute="top" secondItem="cln-02-Cmp" secondAttribute="top" constant="16" id="cln-20-Btp"/>
+                                    <constraint firstItem="cln-07-Tck" firstAttribute="centerX" secondItem="cln-02-Cmp" secondAttribute="centerX" id="cln-21-Bcx"/>
+                                    <constraint firstItem="cln-11-Sum" firstAttribute="top" secondItem="cln-07-Tck" secondAttribute="bottom" constant="16" id="cln-24-Stp"/>
                                     <constraint firstItem="cln-11-Sum" firstAttribute="centerX" secondItem="cln-02-Cmp" secondAttribute="centerX" id="cln-25-Scx"/>
                                     <constraint firstAttribute="trailing" secondItem="cln-13-Rsc" secondAttribute="trailing" constant="20" id="cln-26-Clt"/>
                                     <constraint firstAttribute="bottom" secondItem="cln-13-Rsc" secondAttribute="bottom" constant="20" id="cln-27-Clb"/>
@@ -854,6 +840,7 @@ DQ
                     <connections>
                         <outlet property="cleaningView" destination="cln-01-Prg" id="cln-39-Pot"/>
                         <outlet property="closeButton" destination="cln-13-Rsc" id="cln-40-Bot"/>
+                        <outlet property="completionCheckmark" destination="cln-07-Tck" id="cln-51-Tot"/>
                         <outlet property="completionLabel" destination="cln-11-Sum" id="cln-41-Lot"/>
                         <outlet property="completionView" destination="cln-02-Cmp" id="cln-42-Cot"/>
                         <outlet property="currentFileLabel" destination="Qj2-Iq-HeV" id="KXB-yF-QQ3"/>
@@ -891,7 +878,7 @@ DQ
         <image name="DevCleanerIcon" width="512" height="512"/>
         <image name="NSFolder" width="32" height="32"/>
         <image name="apple.terminal" catalog="system" width="18" height="14"/>
-        <image name="checkmark" catalog="system" width="14" height="13"/>
+        <image name="checkmark.seal.fill" catalog="system" width="17" height="17"/>
         <image name="document" catalog="system" width="14" height="16"/>
         <image name="finder" catalog="system" width="16" height="15"/>
         <image name="gear" catalog="system" width="17" height="17"/>
