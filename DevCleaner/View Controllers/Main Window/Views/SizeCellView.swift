@@ -23,7 +23,14 @@ import Cocoa
 final class SizeCellView: NSTableCellView {
     func setup(with xcodeEntry: XcodeFileEntry) {
         if let textField = self.textField, let sizeInBytes = xcodeEntry.size.numberOfBytes {
-            textField.placeholderString = ByteCountFormatter.string(fromByteCount: sizeInBytes, countStyle: .file)
+            let text: String
+            if sizeInBytes == 0 {
+                text = "—"
+            } else {
+                text = ByteCountFormatter.string(fromByteCount: sizeInBytes, countStyle: .file)
+            }
+            
+            textField.placeholderString = text
             textField.sizeToFit()
         }
     }

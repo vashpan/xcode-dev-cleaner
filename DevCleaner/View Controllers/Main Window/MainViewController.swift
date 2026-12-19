@@ -293,7 +293,7 @@ final class MainViewController: NSViewController {
     }
     
     private func formatBytesToString(bytes: Int64) -> String {
-        return ByteCountFormatter.string(fromByteCount: bytes, countStyle: .file)
+        return bytes == 0 ? "—" : ByteCountFormatter.string(fromByteCount: bytes, countStyle: .file)
     }
     
     private func benefitsLabelAttributedString(totalBytesCleaned: Int64) -> NSAttributedString {
