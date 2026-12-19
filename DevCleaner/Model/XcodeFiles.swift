@@ -39,7 +39,7 @@ public protocol XcodeFilesDeleteDelegate: AnyObject {
 final public class XcodeFiles {
     // MARK: Types
     public enum Location: Int, CaseIterable {
-        case deviceSupport, archives, derivedData, documentationCache, logs, oldDocumentation
+        case deviceSupport, archives, derivedData, documentation, logs, oldDocumentation
     }
     
     public enum State {
@@ -97,7 +97,7 @@ final public class XcodeFiles {
             .deviceSupport: XcodeFileEntry(label: "Device Support", tooltipText: "System debug symbols retained for each version. You usually only need the most recent ones.", tooltip: true, selected: false),
             .archives: XcodeFileEntry(label: "Archives", tooltipText: "Archived apps. Delete only if you're sure you don't need them.", tooltip: true, selected: false),
             .derivedData: XcodeFileEntry(label: "Derived Data", tooltipText: "Cached project data and symbol index.", tooltip: true, selected: false),
-            .documentationCache: XcodeFileEntry(label: "Documentation Cache", tooltipText: "Documentation cache for each version of Xcode.", tooltip: true, selected: false),
+            .documentation: XcodeFileEntry(label: "Documentation", tooltipText: "Documentation cache for each version of Xcode.", tooltip: true, selected: false),
             .logs: XcodeFileEntry(label: "Old Logs", tooltipText: "Old device logs and crash databases. Usually, only the most recent ones are needed as they are duplicates of earlier logs.", tooltip: true, selected: false),
             .oldDocumentation: OldDocumentationFileEntry(selected: false)
         ]
@@ -450,11 +450,8 @@ final public class XcodeFiles {
             case .derivedData:
                 entry.addChildren(items: self.scanDerivedDataLocations())
             
-            case .documentationCache:
-                entry.addChildren(items: self.scanDocumentationCacheLocations())
-                
-            case .logs:
-                entry.addChildren(items: self.scanLogsLocations())
+            case .documentation:
+                entry.addChildren(items: self.scanDocumentationLocations())
                 
             // different for those, as we don't have an option to select separate entries here
             case .oldDocumentation:
@@ -644,7 +641,7 @@ final public class XcodeFiles {
         return results
     }
     
-    private func scanDocumentationCacheLocations() -> [XcodeFileEntry] {
+    private func scanDocumentationLocations() -> [XcodeFileEntry] {
         let docsCacheLocation = self.userDeveloperFolderUrl.appendingPathComponent("Xcode/DocumentationCache")
         
         var entries = [DocumentationCacheFileEntry]()

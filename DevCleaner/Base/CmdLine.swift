@@ -99,8 +99,8 @@ public final class CmdLine {
                         return .archives
                     case "derived-data":
                         return .derivedData
-                    case "docs-cache":
-                        return .documentationCache
+                    case "docs", "docs-cache": // docs-cache is here for legacy options
+                        return .documentation
                     case "old-logs":
                         return .logs
                     case "old-documentation":
@@ -169,8 +169,8 @@ public final class CmdLine {
         let argsParser = ArgumentsParser(toolName: "dev-cleaner", description: "Reclaims storage that Xcode stores in caches and old files")
         argsParser.addOption(name: "info", description: "Show all items available to clean.")
         argsParser.addOptionWithValue(name: "clean",
-                                      description: "Perform cleaning of given items. Available options: all, device-support, archives, derived-data, docs-cache, old-logs, old-documentation. If you want to clean all, pass \"all\" or nothing",
-                                      possibleValues: ["all","device-support","archives","derived-data","docs-cache","old-logs","old-documentation"])
+                                      description: "Perform cleaning of given items. Available options: all, device-support, archives, derived-data, docs, old-logs, old-documentation. If you want to clean all, pass \"all\" or nothing",
+                                      possibleValues: ["all","device-support","archives","derived-data","docs","old-logs","old-documentation"])
         argsParser.addOption(name: "--help", description: "Prints this message")
         
         do {
