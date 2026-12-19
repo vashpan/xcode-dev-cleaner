@@ -66,6 +66,11 @@ identifier,name
 "iPhone18,2",iPhone 17 Pro Max
 "iPhone18,3",iPhone 17
 "iPhone18,4",iPhone Air
+"iPhone18,5",iPhone 17e
+"iPhone19,2",iPhone 18 Pro
+"iPhone19,3",iPhone 18 Pro Max
+"iPhone19,7",iPhone 18 Pro Max
+"iPhone19,4",iPhone Duo
 "iPhone12,8",iPhone SE (2nd generation)
 "iPhone14,6",iPhone SE (3rd generation)
 "iPad1,1",iPad
@@ -112,6 +117,10 @@ identifier,name
 "iPad15,4","iPad Air (7th generation, 11-inch)"
 "iPad15,5","iPad Air (7th generation, 13-inch)"
 "iPad15,6","iPad Air (7th generation, 13-inch)"
+"iPad16,8","iPad Air (8th generation, 11-inch)"
+"iPad16,9","iPad Air (8th generation, 11-inch)"
+"iPad16,10","iPad Air (8th generation, 13-inch)"
+"iPad16,11","iPad Air (8th generation, 13-inch)"
 "iPad2,5",iPad mini
 "iPad2,6",iPad mini
 "iPad2,7",iPad mini
@@ -127,6 +136,10 @@ identifier,name
 "iPad11,2",iPad mini (5th generation)
 "iPad14,1",iPad mini (6th generation)
 "iPad14,2",iPad mini (6th generation)
+"iPad16,1",iPad mini (7th generation)
+"iPad16,2",iPad mini (7th generation)
+"iPad19,1",iPad mini (8th generation)
+"iPad19,2",iPad mini (8th generation)
 "iPad6,3",iPad Pro (9.7-inch)
 "iPad6,4",iPad Pro (9.7-inch)
 "iPad7,3",iPad Pro (10.5-inch)
@@ -213,6 +226,8 @@ identifier,name
 "Watch7,5",Apple Watch Ultra 2
 "Watch7,8",Apple Watch Series 10
 "Watch7,9",Apple Watch Series 10
+"Watch7,10",Apple Watch Series 10
+"Watch7,11",Apple Watch Series 10
 "Watch7,12",Apple Watch Ultra 3
 "Watch7,13",Apple Watch SE 3
 "Watch7,14",Apple Watch SE 3
@@ -222,11 +237,21 @@ identifier,name
 "Watch7,18",Apple Watch Series 11
 "Watch7,19",Apple Watch Series 11
 "Watch7,20",Apple Watch Series 11
+"Watch8,1",Apple Watch Ultra 4
+"Watch8,2",Apple Watch Series 12
+"Watch8,3",Apple Watch Series 12
+"Watch8,4",Apple Watch Series 12
+"Watch8,5",Apple Watch Series 12
 "AppleTV5,3",Apple TV
 "AppleTV6,2",Apple TV 4K
 "AppleTV11,1",Apple TV 4K (2nd generation)
 "AppleTV14,1",Apple TV 4K (3rd generation)
+"AppleTV18,1",Apple TV 4K (4th generation)
 "AudioAccessory1,1",HomePod
 "AudioAccessory5,1",HomePod mini
+"AudioAccessory6,1",HomePod (2nd generation)
+"AudioAccessory11,1",HomePod mini 2
+"HomeAccessory17,1",Apple HomeView
+"HomeAccessory17,2",Apple HomeView (Wall Mounted)
 "RealityDevice14,1",Apple Vision Pro
 "RealityDevice17,1",Apple Vision Pro (M5)
