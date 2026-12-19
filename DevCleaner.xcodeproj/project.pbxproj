@@ -34,7 +34,6 @@
 		716667D0221A26BA004D4FC4 /* FileManager+HomeFolder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 716667CF221A26BA004D4FC4 /* FileManager+HomeFolder.swift */; };
 		7169D2B027B32A8E00882E03 /* Digest+Helpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7169D2AF27B32A8E00882E03 /* Digest+Helpers.swift */; };
 		717A3EC928FC3DDC002A0C8F /* DocumentationCacheFileEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 717A3EC828FC3DDC002A0C8F /* DocumentationCacheFileEntry.swift */; };
-		717A9F1B22DBAF9300682A0A /* OldDocumentationFileEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 717A9F1A22DBAF9300682A0A /* OldDocumentationFileEntry.swift */; };
 		717AB6B620C71F4D0096743C /* LoadingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 717AB6B520C71F4D0096743C /* LoadingView.swift */; };
 		7185E5D320D0775200C1C918 /* DonationViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7185E5D220D0775200C1C918 /* DonationViewController.swift */; };
 		718D4ABC2311DE66001E9382 /* ArgumentsParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 718D4ABB2311DE66001E9382 /* ArgumentsParser.swift */; };
@@ -95,7 +94,6 @@
 		716667CF221A26BA004D4FC4 /* FileManager+HomeFolder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "FileManager+HomeFolder.swift"; sourceTree = "<group>"; };
 		7169D2AF27B32A8E00882E03 /* Digest+Helpers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Digest+Helpers.swift"; sourceTree = "<group>"; };
 		717A3EC828FC3DDC002A0C8F /* DocumentationCacheFileEntry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DocumentationCacheFileEntry.swift; sourceTree = "<group>"; };
-		717A9F1A22DBAF9300682A0A /* OldDocumentationFileEntry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OldDocumentationFileEntry.swift; sourceTree = "<group>"; };
 		717AB6B520C71F4D0096743C /* LoadingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoadingView.swift; sourceTree = "<group>"; };
 		7185E5D220D0775200C1C918 /* DonationViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = DonationViewController.swift; sourceTree = "<group>"; };
 		718788E220E9169D007375AA /* LICENSE */ = {isa = PBXFileReference; lastKnownFileType = text; path = LICENSE; sourceTree = "<group>"; };
@@ -346,7 +344,6 @@
 				71FD37DC206AD76D0042812D /* DerivedDataFileEntry.swift */,
 				717A3EC828FC3DDC002A0C8F /* DocumentationCacheFileEntry.swift */,
 				714AB65E22DA87FA00A7FBB7 /* DeviceLogsFileEntry.swift */,
-				717A9F1A22DBAF9300682A0A /* OldDocumentationFileEntry.swift */,
 			);
 			path = Entries;
 			sourceTree = "<group>";
@@ -476,7 +473,6 @@
 				71B01E8E20824F2A00940041 /* XcodeEntryCellView.swift in Sources */,
 				715E8C3D216566FD0059A2E5 /* Weak.swift in Sources */,
 				717A3EC928FC3DDC002A0C8F /* DocumentationCacheFileEntry.swift in Sources */,
-				717A9F1B22DBAF9300682A0A /* OldDocumentationFileEntry.swift in Sources */,
 				71FD37DD206AD76D0042812D /* DerivedDataFileEntry.swift in Sources */,
 				71BC7B902EC0EC6900B4FED4 /* AppleDevices.swift in Sources */,
 				71A2C1202668FB1200F502A0 /* FeedbackMailer.swift in Sources */,

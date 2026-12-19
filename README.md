@@ -45,11 +45,13 @@ we would use them again.
 Modern Xcodes are caching documentation that is accessed via the web. Unfortunately older caches are not cleaned up by Xcode and significant 
 amount of space may be wasted due to that.
 
-### Old Simulator & Device Logs
+### Legacy
+
+#### Old Simulator & Device Logs
 
 Old device logs & crashes databases, only most recent ones are needed. It seems that new versions of Xcodes migrates old logs database, but keeping older ones on disk.
 
-### Old Documentation Downloads
+#### Old Documentation Downloads
 
 Old Xcodes had ability to download documentation to browse offline, it could've been many gigabytes. Although newer Xcodes has online documentation browser, 
 those old documentations may be still on your drive if you're an old Xcode user. 

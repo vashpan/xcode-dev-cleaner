@@ -39,7 +39,7 @@ public protocol XcodeFilesDeleteDelegate: AnyObject {
 final public class XcodeFiles {
     // MARK: Types
     public enum Location: Int, CaseIterable {
-        case deviceSupport, archives, derivedData, documentation, logs, oldDocumentation
+        case deviceSupport, archives, derivedData, documentation, legacy
     }
     
     public enum State {
@@ -98,8 +98,7 @@ final public class XcodeFiles {
             .archives: XcodeFileEntry(label: "Archives", tooltipText: "Archived apps. Delete only if you're sure you don't need them.", tooltip: true, selected: false),
             .derivedData: XcodeFileEntry(label: "Derived Data", tooltipText: "Cached project data and symbol index.", tooltip: true, selected: false),
             .documentation: XcodeFileEntry(label: "Documentation", tooltipText: "Documentation cache for each version of Xcode.", tooltip: true, selected: false),
-            .logs: XcodeFileEntry(label: "Old Logs", tooltipText: "Old device logs and crash databases. Usually, only the most recent ones are needed as they are duplicates of earlier logs.", tooltip: true, selected: false),
-            .oldDocumentation: OldDocumentationFileEntry(selected: false)
+            .legacy: XcodeFileEntry(label: "Legacy", tooltipText: "Old device logs and offline documentation from earlier versions of Xcode.", tooltip: true, selected: false)
         ]
     }
     
@@ -453,9 +452,8 @@ final public class XcodeFiles {
             case .documentation:
                 entry.addChildren(items: self.scanDocumentationLocations())
                 
-            // different for those, as we don't have an option to select separate entries here
-            case .oldDocumentation:
-                entry.addPaths(paths: self.scanOldDocumentationLocations())
+            case .legacy:
+                entry.addChildren(items: self.scanLegacyLocations())
         }
         
         // check for those files sizes
@@ -682,7 +680,24 @@ final public class XcodeFiles {
         return entries
     }
     
-    private func scanLogsLocations() -> [XcodeFileEntry] {
+    private func scanLegacyLocations() -> [XcodeFileEntry] {
+        let logs = XcodeFileEntry(label: "Old Logs",
+                                  tooltipText: "Old device logs and crash databases. Usually, only the most recent ones are needed as they are duplicates of earlier logs.",
+                                  tooltip: true,
+                                  selected: false)
+        logs.addChildren(items: self.scanLegacyLogsLocations())
+
+        let documentation = XcodeFileEntry(label: "Old Documentation Downloads",
+                                           tooltipText: "Old offline documentations, not used anymore in modern Xcodes",
+                                           icon: .none,
+                                           tooltip: true,
+                                           selected: false)
+        documentation.addPaths(paths: self.scanLegacyDocumentationLocations())
+
+        return [logs, documentation]
+    }
+
+    private func scanLegacyLogsLocations() -> [XcodeFileEntry] {
         struct LogEntry {
             let path: URL
             let version: Version
@@ -752,11 +767,15 @@ final public class XcodeFiles {
         return entries
     }
     
-    private func scanOldDocumentationLocations() -> [URL] {
+    private func scanLegacyDocumentationLocations() -> [URL] {
         // get location
-        let docsLocation = self.userDeveloperFolderUrl.appendingPathComponent("Shared/Documentation")
+        let oldDocsLocation = self.userDeveloperFolderUrl.appendingPathComponent("Shared/Documentation")
         
-        return [docsLocation]
+        if FileManager.default.fileExists(atPath: oldDocsLocation.path) {
+            return [oldDocsLocation]
+        } else {
+            return []
+        }
     }
     
     // MARK: Deleting files
