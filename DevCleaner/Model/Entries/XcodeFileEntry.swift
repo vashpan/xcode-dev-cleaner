@@ -85,7 +85,7 @@ open class XcodeFileEntry: NSObject {
     }
     
     public var isEmpty: Bool {
-        return (self.items.count == 0 && self.paths.count == 0)
+        return self.paths.isEmpty && self.items.allSatisfy { $0.isEmpty }
     }
     
     public var isSelected: Bool {
@@ -158,7 +158,7 @@ open class XcodeFileEntry: NSObject {
     
     // MARK: Selection
     public func selectWithChildItems() {
-        self.selection = .on
+        self.selection = self.isEmpty ? .off : .on
         for item in self.items {
             item.selectWithChildItems()
         }

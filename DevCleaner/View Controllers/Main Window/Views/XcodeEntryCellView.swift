@@ -60,7 +60,7 @@ final class XcodeEntryCellView: NSTableCellView {
         // icon
         self.imageView?.image = self.iconForEntry(xcodeEntry)
         
-        // disable if no children and path
+        // disable empty entries
         if xcodeEntry.isEmpty {
             self.checkBox.isEnabled = false
             self.checkBox.state = .off
@@ -136,6 +136,10 @@ final class XcodeEntryCellView: NSTableCellView {
     
     // MARK: Actions
     internal func toggleSelection() {
+        guard self.checkBox.isEnabled else {
+            return
+        }
+
         let targetStateValue: NSControl.StateValue
         if self.checkBox.state == .on {
             targetStateValue = .off
