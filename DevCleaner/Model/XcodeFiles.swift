@@ -153,29 +153,6 @@ final public class XcodeFiles {
         return folderExists && structureProper
     }
     
-    // runs shell command synchronously and returns an output
-    @discardableResult
-    private static func runShellCommand(_ command: String) -> String {
-        let pipe = Pipe()
-        let process = Process()
-        
-        process.launchPath = "/bin/sh"
-        process.arguments = ["-c", command]
-        process.standardOutput = pipe
-        process.standardError = pipe
-        
-        let file = pipe.fileHandleForReading
-        
-        process.launch()
-        
-        guard let result = String(data: file.readDataToEndOfFile(), encoding: .utf8) else {
-            log.error("XcodeFiles: Error while reading output from shell command: \(command)")
-            return ""
-        }
-        
-        return result
-    }
-    
     public func debugRepresentation() -> String {
         var result = String()
         
