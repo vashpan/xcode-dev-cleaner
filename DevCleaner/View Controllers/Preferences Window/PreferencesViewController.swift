@@ -284,11 +284,8 @@ final class PreferencesViewController: NSViewController {
                 self.customDerivedDataTextField.isEnabled = false
                 self.customDerivedDataTextField.stringValue = self.xcodeDefaultFolder(appending: "DerivedData").path
             case .custom:
-                let folderUrl = URL(fileURLWithPath: self.customDerivedDataTextField.stringValue, isDirectory: true)
-                Preferences.shared.customDerivedDataFolder = folderUrl
-                
-                self.customDerivedDataTextField.isEnabled = true
-                self.changeCustomDerivedDataButton.isEnabled = true
+                self.selectCustomDerivedDataFolder(self.changeCustomDerivedDataButton)
+                self.setCustomDerivedData(folder: Preferences.shared.customDerivedDataFolder)
         }
     }
     
@@ -309,11 +306,8 @@ final class PreferencesViewController: NSViewController {
                 self.customArchivesTextField.isEnabled = false
                 self.customArchivesTextField.stringValue = self.xcodeDefaultFolder(appending: "Archives").path
             case .custom:
-                let folderUrl = URL(fileURLWithPath: self.customArchivesTextField.stringValue, isDirectory: true)
-                Preferences.shared.customArchivesFolder = folderUrl
-                
-                self.customArchivesTextField.isEnabled = true
-                self.changeCustomArchivesButton.isEnabled = true
+                self.selectCustomArchivesFolder(self.changeCustomArchivesButton)
+                self.setCustomArchives(folder: Preferences.shared.customArchivesFolder)
         }
     }
     
